@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABB Device Configurator | Industrial Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="industrial-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-text">ABB</span>
+                    <span class="sub-text">Configurator</span>
+                </div>
+            </header>
+            <nav class="device-list" id="deviceList">
+                <div class="nav-label">DEVICES</div>
+                <!-- Device links injected here -->
+                <div class="skeleton-nav"></div>
+                <div class="skeleton-nav"></div>
+                <div class="skeleton-nav"></div>
+            </nav>
+            <footer class="sidebar-footer">
+                <div class="connection-status">
+                    <span class="status-dot online"></span>
+                    <span class="status-label">System Online</span>
+                </div>
+            </footer>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-info">
+                    <h1 id="selectedDeviceName">Select a Device</h1>
+                    <div id="selectedDeviceStatus" class="device-status-badge"></div>
+                </div>
+                <div class="actions">
+                    <button id="btnExport" class="btn btn-outline" disabled>
+                        <span class="btn-icon">📦</span> Export JSON
+                    </button>
+                    <button id="btnReset" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">↺</span> Reset
+                    </button>
+                    <button id="btnSave" class="btn btn-primary" disabled>
+                        <span class="btn-icon">✓</span> Save Changes
+                    </button>
+                </div>
+            </header>
+
+            <div id="loadingOverlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Loading configuration...</p>
+            </div>
+
+            <section id="configArea" class="config-area">
+                <div class="empty-state">
+                    <span class="empty-icon">⚙️</span>
+                    <h3>No Device Selected</h3>
+                    <p>Please select an industrial device from the sidebar to begin configuration.</p>
+                </div>
+                <!-- Groups and Forms injected here -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

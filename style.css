@@ -1,0 +1,378 @@
+:root {
+    /* ABB Color Palette */
+    --abb-red: #ff000f;
+    --abb-dark: #121212;
+    --abb-gray-900: #1a1a1a;
+    --abb-gray-800: #242424;
+    --abb-gray-700: #2d2d2d;
+    --abb-gray-600: #3d3d3d;
+    --abb-gray-100: #f4f4f4;
+    
+    /* Functional Colors */
+    --success: #00c853;
+    --warning: #ffd600;
+    --error: #ff1744;
+    --info: #2979ff;
+    
+    /* UI Spacing & Effects */
+    --sidebar-width: 280px;
+    --border-radius: 8px;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--abb-dark);
+    color: var(--abb-gray-100);
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--abb-gray-900);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.sidebar-header {
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--abb-red);
+}
+
+.sub-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--abb-gray-600);
+}
+
+.device-list {
+    flex: 1;
+    padding: 1.5rem 0;
+    overflow-y: auto;
+}
+
+.nav-label {
+    padding: 0 1.5rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--abb-gray-600);
+    letter-spacing: 1px;
+}
+
+.device-item {
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.device-item:hover {
+    background-color: var(--glass-bg);
+}
+
+.device-item.active {
+    background-color: rgba(255, 0, 15, 0.08);
+    border-left-color: var(--abb-red);
+}
+
+.device-icon {
+    font-size: 1.1rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--abb-gray-800);
+    border-radius: 4px;
+}
+
+.device-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.device-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.device-type {
+    font-size: 0.7rem;
+    color: var(--abb-gray-600);
+}
+
+.sidebar-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--abb-gray-600);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-dot.online { background-color: var(--success); box-shadow: 0 0 8px var(--success); }
+.status-dot.warning { background-color: var(--warning); box-shadow: 0 0 8px var(--warning); }
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+    background: radial-gradient(circle at top right, #1a1a1a, #121212);
+}
+
+.main-header {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.header-info h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.device-status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.status-online { background: rgba(0, 200, 83, 0.1); color: var(--success); border: 1px solid rgba(0, 200, 83, 0.2); }
+.status-warning { background: rgba(255, 214, 0, 0.1); color: var(--warning); border: 1px solid rgba(255, 214, 0, 0.2); }
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Form Styling */
+.config-area {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.param-group {
+    background: var(--abb-gray-900);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.param-group h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--abb-gray-600);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-field label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--abb-gray-100);
+}
+
+input, select {
+    background: var(--abb-gray-800);
+    border: 1px solid var(--abb-gray-700);
+    padding: 0.75rem;
+    border-radius: 4px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--abb-red);
+    box-shadow: 0 0 0 2px rgba(255, 0, 15, 0.15);
+}
+
+/* Button Styling */
+.btn {
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary { background: var(--abb-red); color: white; }
+.btn-primary:hover:not(:disabled) { background: #e6000d; transform: translateY(-1px); }
+
+.btn-secondary { background: var(--abb-gray-700); color: white; }
+.btn-secondary:hover:not(:disabled) { background: var(--abb-gray-600); }
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--abb-gray-600);
+    color: var(--abb-gray-100);
+}
+.btn-outline:hover:not(:disabled) { border-color: var(--abb-gray-100); }
+
+/* Feedback Elements */
+.empty-state {
+    text-align: center;
+    padding: 100px 0;
+    color: var(--abb-gray-600);
+}
+
+.empty-icon { font-size: 4rem; display: block; margin-bottom: 1rem; opacity: 0.3; }
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    gap: 1rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--glass-border);
+    border-top-color: var(--abb-red);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    background: var(--abb-gray-900);
+    border-left: 4px solid var(--success);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 100;
+    transform: translateY(0);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast.hidden { transform: translateY(100px); opacity: 0; }
+
+.hidden { display: none !important; }
+
+/* Skeleton Loading */
+.skeleton-nav {
+    height: 40px;
+    margin: 0.5rem 1.5rem;
+    background: var(--abb-gray-800);
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse { 
+    0% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.5; }
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .app-container { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--glass-border); }
+    .sidebar-header { padding: 1rem; }
+    .device-list { display: flex; padding: 0.5rem; }
+    .nav-label { display: none; }
+    .device-item { padding: 0.5rem 1rem; }
+    .main-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}

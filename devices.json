@@ -1,0 +1,73 @@
+{
+  "temp001": {
+    "name": "Temperature Sensor",
+    "status": "online",
+    "type": "Temperature",
+    "groups": [
+      {
+        "title": "General Settings",
+        "fields": [
+          { "id": "name", "label": "Device Name", "type": "text", "value": "TEMP-S-001" },
+          { "id": "tag", "label": "Tag Number", "type": "text", "value": "T-101" }
+        ]
+      },
+      {
+        "title": "Measurement Settings",
+        "fields": [
+          { "id": "range_min", "label": "Range Min (°C)", "type": "number", "value": -50 },
+          { "id": "range_max", "label": "Range Max (°C)", "type": "number", "value": 150 },
+          { "id": "unit", "label": "Unit", "type": "select", "options": ["°C", "°F", "K"], "value": "°C" }
+        ]
+      },
+      {
+        "title": "Alarm Settings",
+        "fields": [
+          { "id": "high_limit", "label": "High Alarm Limit", "type": "number", "value": 120 },
+          { "id": "low_limit", "label": "Low Alarm Limit", "type": "number", "value": -10 }
+        ]
+      }
+    ]
+  },
+  "flow001": {
+    "name": "Flow Meter",
+    "status": "warning",
+    "type": "Flow",
+    "groups": [
+      {
+        "title": "General Settings",
+        "fields": [
+          { "id": "name", "label": "Device Name", "type": "text", "value": "FLOW-M-001" },
+          { "id": "tag", "label": "Tag Number", "type": "text", "value": "F-202" }
+        ]
+      },
+      {
+        "title": "Flow Parameters",
+        "fields": [
+          { "id": "max_flow", "label": "Max Flow Rate", "type": "number", "value": 500 },
+          { "id": "unit", "label": "Unit", "type": "select", "options": ["m³/h", "L/min", "gal/min"], "value": "m³/h" }
+        ]
+      }
+    ]
+  },
+  "pres001": {
+    "name": "Pressure Sensor",
+    "status": "online",
+    "type": "Pressure",
+    "groups": [
+      {
+        "title": "General Settings",
+        "fields": [
+          { "id": "name", "label": "Device Name", "type": "text", "value": "PRES-S-001" },
+          { "id": "tag", "label": "Tag Number", "type": "text", "value": "P-303" }
+        ]
+      },
+      {
+        "title": "System Parameters",
+        "fields": [
+          { "id": "range", "label": "Operating Range (bar)", "type": "number", "value": 10 },
+          { "id": "sampling_rate", "label": "Sampling Rate (Hz)", "type": "number", "value": 100 }
+        ]
+      }
+    ]
+  }
+}
